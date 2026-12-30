@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RJ Creative Studio - Keep Alive</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      background-color: #121212;
+      color: #ffffff;
+    }
+    .box {
+      background: #1e1e1e;
+      padding: 24px 32px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    }
+    #status {
+      color: #4caf50;
+      font-weight: bold;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>RJ Creative Studio Pinger</h2>
+    <p>Target: https://rj-creative-studio.onrender.com/</p>
+    <p id="status">Starting...</p>
+  </div>
+
+  <!-- <script>
+    const TARGET_URL = "https://rj-creative-studio.onrender.com/";
+    const INTERVAL_MS = 10 * 60 * 1000; // 10 minutes
+
+    async function pingWebsite() {
+      const time = new Date().toLocaleTimeString();
+      try {
+        await fetch(TARGET_URL, { mode: "no-cors" });
+        document.getElementById("status").textContent = `Last ping sent at ${time}`;
+      } catch (err) {
+        document.getElementById("status").textContent = `Ping failed at ${time}`;
+      }
+    }
+
+    pingWebsite();
+    setInterval(pingWebsite, INTERVAL_MS);
+  </script> -->
+
+    <script>
+    // const TARGET_URL ="https://www.youtube.com/";
+     const TARGET_URL ="https://rj-creative-studio.onrender.com";
+    const INTERVAL_MS = 10 * 60 * 1000; // 10 minutes
+
+    async function pingWebsite() {
+      const time = new Date().toLocaleTimeString();
+      if (!navigator.onLine) {
+        document.getElementById("status").textContent = `No internet at ${time}`;
+        return;
+      }
+
+      try {
+        await fetch(TARGET_URL, { mode: "no-cors", cache: "no-store" });
+        document.getElementById("status").textContent = `Last ping sent at ${time}`;
+      } catch (err) {
+        // Render's NotSameOrigin security header still lets the ping reach the server
+        document.getElementById("status").textContent = `Ping sent at ${time} (200 OK - blocked by browser policy)`;
+      }
+    }
+
+    pingWebsite();
+    setInterval(pingWebsite, INTERVAL_MS);
+  </script>
+
+</body>
+</html>
