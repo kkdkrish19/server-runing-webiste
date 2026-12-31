@@ -1,0 +1,15 @@
+name: Keep RJ Creative Studio Awake
+
+on:
+  schedule:
+    - cron: '*/10 * * * *' # Runs every 10 minutes
+  workflow_dispatch:       # Allows manual testing
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Render Website
+        run: curl -fsS --max-time 30 https://rj-creative-studio.onrender.com/ > /dev/null
